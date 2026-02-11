@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Data files
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model checkpoints
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Outputs
+outputs/*
+!outputs/.gitkeep
+
+# TensorBoard
+runs/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+
+# CDS API credentials
+.cdsapirc
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~

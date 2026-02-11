@@ -1,0 +1,83 @@
+# Configuration for ConvLSTM-GAN Pipeline
+
+# Data Configuration
+data:
+  # Data source options: 'era5', 'noaa', 'nasa', 'custom'
+  source: 'era5'
+  
+  # Variables to download (for ERA5)
+  variables:
+    - '2m_temperature'
+    - 'total_precipitation'
+  
+  # Spatial extent [north, west, south, east]
+  area: [60, -10, 35, 30]  # Europe
+  
+  # Time range
+  start_date: '2020-01-01'
+  end_date: '2023-12-31'
+  
+  # Download settings
+  download_dir: 'data/raw'
+  processed_dir: 'data/processed'
+  
+  # Preprocessing
+  normalize: true
+  resize: [128, 128]  # Spatial dimensions
+  
+# Model Configuration
+model:
+  # Input/Output settings
+  input_channels: 2  # Number of input variables
+  hidden_channels: [64, 128, 64]  # ConvLSTM hidden layers
+  kernel_size: 3
+  num_layers: 3
+  
+  # Temporal settings
+  input_length: 10  # Number of timesteps to use as input
+  output_length: 5   # Number of timesteps to predict
+  
+  # GAN settings
+  use_gan: true
+  discriminator_channels: [32, 64, 128]
+  
+  # Loss weights
+  adversarial_weight: 0.1
+  reconstruction_weight: 1.0
+  perceptual_weight: 0.5
+  
+# Training Configuration
+training:
+  batch_size: 8
+  epochs: 100
+  learning_rate_g: 0.0002
+  learning_rate_d: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+  
+  # Training strategy
+  d_steps: 1  # Discriminator steps per generator step
+  warmup_epochs: 5  # Train without adversarial loss
+  
+  # Checkpointing
+  save_dir: 'models/checkpoints'
+  save_frequency: 10
+  
+  # Logging
+  log_dir: 'logs'
+  tensorboard: true
+  
+# Prediction Configuration
+prediction:
+  checkpoint_path: 'models/checkpoints/best_model.pth'
+  output_dir: 'outputs/predictions'
+  generate_plots: true
+  save_netcdf: true
+  
+# Automation Configuration
+automation:
+  enabled: false
+  schedule: 'daily'  # 'daily', 'weekly', 'monthly'
+  download_time: '02:00'
+  train_time: '03:00'
+  predict_time: '06:00'
